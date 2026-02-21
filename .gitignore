@@ -1,0 +1,19 @@
+# Backup directories (contain sensitive system configs)
+backups/
+
+# Runtime reports
+reports/
+
+# Evidence files (regenerated on each run)
+evidence/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

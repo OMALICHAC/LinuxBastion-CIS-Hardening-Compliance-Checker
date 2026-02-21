@@ -1,0 +1,82 @@
+====================================
+  LinuxBastion Compliance Report
+  Host: ubuntu-default
+  Date: 2026-02-21 10:15:00
+====================================
+
+--- SSH Hardening (CIS 5.2.x) ---
+[FAIL] PermitRootLogin is 'prohibit-password' (expected: 'no')
+[FAIL] PasswordAuthentication is 'yes' (expected: 'no')
+[PASS] SSH port is set to 22
+[FAIL] MaxAuthTries is '6' (expected: '3')
+[FAIL] ClientAliveInterval is 'not set' (expected: '300')
+[FAIL] ClientAliveCountMax is 'not set' (expected: '2')
+[FAIL] X11Forwarding is 'yes' (expected: 'no')
+[FAIL] AllowTcpForwarding is 'yes' (expected: 'no')
+[PASS] PermitEmptyPasswords is set to 'no'
+[FAIL] SSH Banner is 'not set' (expected: '/etc/issue.net')
+[WARN] AllowUsers not configured (no restriction)
+SSH: 2/11 passed, 1 warning(s)
+
+--- Firewall (CIS 3.5.x) ---
+[FAIL] UFW is not active
+[FAIL] Default incoming policy: 'unknown' (expected: 'deny')
+[FAIL] Default outgoing policy does not match expected 'allow'
+[FAIL] Port 22 is not allowed through UFW
+[FAIL] UFW logging is not enabled
+Firewall: 0/5 passed
+
+--- Password Policy (CIS 5.4.x) ---
+[FAIL] PASS_MAX_DAYS is '99999' (expected: '90')
+[FAIL] PASS_MIN_DAYS is '0' (expected: '7')
+[FAIL] PASS_WARN_AGE is '7' (expected: '14')
+[FAIL] PASS_MIN_LEN is '5' (expected: '12')
+[FAIL] libpam-pwquality is not installed
+[FAIL] Account lockout is not configured (pam_faillock/pam_tally2 not found)
+Password Policy: 0/6 passed
+
+--- Services (CIS 2.x) ---
+[FAIL] Service 'cups' is active (should be disabled)
+[FAIL] Service 'avahi-daemon' is active (should be disabled)
+[PASS] Service 'rpcbind' is not installed
+[PASS] Service 'telnet.socket' is not installed
+[PASS] Service 'vsftpd' is not installed
+[FAIL] Service 'bluetooth' is active (should be disabled)
+Services: 3/6 passed
+
+--- File Permissions (CIS 6.1.x) ---
+[PASS] /etc/passwd — owner: root:root, permissions: 644
+[PASS] /etc/shadow — owner: root:shadow, permissions: 640
+[PASS] /etc/group — owner: root:root, permissions: 644
+[PASS] /etc/gshadow — owner: root:shadow, permissions: 640
+[FAIL] /etc/ssh/sshd_config — owner: root:root, perms: 644 (expected: root:root 600)
+[PASS] No world-writable files found in /etc/
+File Permissions: 5/6 passed
+
+--- Kernel Parameters (CIS 3.x) ---
+[FAIL] Kernel: net.ipv4.ip_forward = '1' (expected: '0')
+[FAIL] Kernel: net.ipv4.conf.all.accept_redirects = '1' (expected: '0')
+[FAIL] Kernel: net.ipv4.conf.default.accept_redirects = '1' (expected: '0')
+[PASS] Kernel: net.ipv4.tcp_syncookies = 1
+[FAIL] Kernel: net.ipv4.conf.all.accept_source_route = '1' (expected: '0')
+[FAIL] Kernel: net.ipv4.conf.default.accept_source_route = '1' (expected: '0')
+[FAIL] Kernel: net.ipv4.conf.all.log_martians = '0' (expected: '1')
+[PASS] Kernel: net.ipv4.icmp_echo_ignore_broadcasts = 1
+Kernel Parameters: 2/8 passed
+
+--- Audit Logging (CIS 4.1.x) ---
+[FAIL] auditd is not installed
+[FAIL] auditd service is not running
+[FAIL] Audit rule missing: Watch /etc/passwd
+[FAIL] Audit rule missing: Watch /etc/shadow
+[FAIL] Audit rule missing: Watch /etc/sudoers
+[FAIL] Audit rule missing: Root command execution
+[FAIL] Audit rule missing: Failed file access
+Audit Logging: 0/7 passed
+
+====================================
+  OVERALL: 12/49 checks passed (24%)
+  Warnings: 1
+====================================
+
+  Report saved to: reports/compliance_20260221_101500.txt

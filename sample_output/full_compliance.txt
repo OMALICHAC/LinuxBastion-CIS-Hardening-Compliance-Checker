@@ -1,0 +1,82 @@
+====================================
+  LinuxBastion Compliance Report
+  Host: ubuntu-server
+  Date: 2026-02-21 14:30:00
+====================================
+
+--- SSH Hardening (CIS 5.2.x) ---
+[PASS] PermitRootLogin is set to 'no'
+[PASS] PasswordAuthentication is set to 'no'
+[PASS] SSH port is set to 22
+[PASS] MaxAuthTries is set to 3
+[PASS] ClientAliveInterval is set to 300
+[PASS] ClientAliveCountMax is set to 2
+[PASS] X11Forwarding is set to 'no'
+[PASS] AllowTcpForwarding is set to 'no'
+[PASS] PermitEmptyPasswords is set to 'no'
+[PASS] SSH Banner is set to /etc/issue.net
+[WARN] AllowUsers not configured (no restriction)
+SSH: 10/11 passed, 1 warning(s)
+
+--- Firewall (CIS 3.5.x) ---
+[PASS] UFW is active
+[PASS] Default incoming policy: deny
+[PASS] Default outgoing policy: allow
+[PASS] Port 22 is allowed through UFW
+[PASS] UFW logging is enabled
+Firewall: 5/5 passed
+
+--- Password Policy (CIS 5.4.x) ---
+[PASS] PASS_MAX_DAYS is set to 90
+[PASS] PASS_MIN_DAYS is set to 7
+[PASS] PASS_WARN_AGE is set to 14
+[PASS] PASS_MIN_LEN is set to 12
+[PASS] pam_pwquality minlen is set to 12
+[PASS] Account lockout is configured in PAM
+Password Policy: 6/6 passed
+
+--- Services (CIS 2.x) ---
+[PASS] Service 'cups' is stopped/disabled
+[PASS] Service 'avahi-daemon' is stopped/disabled
+[PASS] Service 'rpcbind' is not installed
+[PASS] Service 'telnet.socket' is not installed
+[PASS] Service 'vsftpd' is not installed
+[PASS] Service 'bluetooth' is stopped/disabled
+Services: 6/6 passed
+
+--- File Permissions (CIS 6.1.x) ---
+[PASS] /etc/passwd — owner: root:root, permissions: 644
+[PASS] /etc/shadow — owner: root:shadow, permissions: 640
+[PASS] /etc/group — owner: root:root, permissions: 644
+[PASS] /etc/gshadow — owner: root:shadow, permissions: 640
+[PASS] /etc/ssh/sshd_config — owner: root:root, permissions: 600
+[PASS] No world-writable files found in /etc/
+File Permissions: 6/6 passed
+
+--- Kernel Parameters (CIS 3.x) ---
+[PASS] Kernel: net.ipv4.ip_forward = 0
+[PASS] Kernel: net.ipv4.conf.all.accept_redirects = 0
+[PASS] Kernel: net.ipv4.conf.default.accept_redirects = 0
+[PASS] Kernel: net.ipv4.tcp_syncookies = 1
+[PASS] Kernel: net.ipv4.conf.all.accept_source_route = 0
+[PASS] Kernel: net.ipv4.conf.default.accept_source_route = 0
+[PASS] Kernel: net.ipv4.conf.all.log_martians = 1
+[PASS] Kernel: net.ipv4.icmp_echo_ignore_broadcasts = 1
+Kernel Parameters: 8/8 passed
+
+--- Audit Logging (CIS 4.1.x) ---
+[PASS] auditd is installed
+[PASS] auditd service is running
+[PASS] Audit rule: Watch /etc/passwd
+[PASS] Audit rule: Watch /etc/shadow
+[PASS] Audit rule: Watch /etc/sudoers
+[PASS] Audit rule: Root command execution
+[PASS] Audit rule: Failed file access
+Audit Logging: 7/7 passed
+
+====================================
+  OVERALL: 48/49 checks passed (97%)
+  Warnings: 1
+====================================
+
+  Report saved to: reports/compliance_20260221_143000.txt
